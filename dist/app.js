@@ -109,17 +109,24 @@ function show(html){
 const outbound=(url,label,cl='')=>`<a class="${cl}" href="${url}" target="_blank" rel="noopener noreferrer">${label}${icon('external')}</a>`;
 function openGuide(g) {
  detail=g;
+ const expanded=guidelineDetails[g.id];
+ const related=guidelines.filter(other=>other.id!==g.id&&other.topics.some(t=>g.topics.includes(t))).slice(0,3);
  show(`<div class="modal-top">${cover(g)}<div><div class="overline">${g.org} · ${g.region} · ${g.kind||'진료지침'}</div>
  <h2 id="modalTitle">${year(g)} ${g.title}</h2><p>${societies[g.org]}</p></div></div>
  <div class="source-title">${g.name}</div>
  <p class="date">${icon('calendar')} 발행·개정 ${date(g)}<span>·</span>${g.topics.join(' / ')}</p>
- <section class="body-text"><h3>주요 내용</h3><p>${g.summary}</p></section>
- <section class="body-text"><h3>주요 권고 및 관련 내용</h3>${Object.entries(g.refs).map(([k,[type,locator,text]])=>`
+ <section class="detail-intro"><div class="eyebrow">GUIDELINE OVERVIEW</div><h3>이 지침은 무엇을 다루나요?</h3><p>${expanded.overview}</p></section>
+ <div class="quick-facts"><div><span>적용 대상</span><strong>${expanded.audience}</strong></div><div><span>발행기관</span><strong>${societies[g.org]}</strong></div><div><span>관련 질환</span><strong>${g.topics.join(' · ')}</strong></div></div>
+ <section class="detail-section"><div class="section-heading"><div><div class="eyebrow">KEY RECOMMENDATIONS</div><h3>핵심 내용 한눈에 보기</h3></div><span>내용별 원문 위치 포함</span></div>
+ <div class="table-wrap"><table class="detail-table"><thead><tr><th scope="col">구분</th><th scope="col">주요 내용</th><th scope="col">원문 위치</th></tr></thead><tbody>${expanded.rows.map(([label,content,locator])=>`<tr><th scope="row">${label}</th><td>${content}</td><td>${locator}</td></tr>`).join('')}</tbody></table></div></section>
+ <aside class="clinical-note"><strong>적용할 때 확인하세요</strong><p>${expanded.caution}</p></aside>
+ <section class="body-text"><h3>관련 약제와 근거</h3>${Object.entries(g.refs).map(([k,[type,locator,text]])=>`
  <div class="note"><div><strong>${g.id==='acr26'?'비스테로이드성 소염진통제':products[k][2]}</strong><span class="level ${type.includes('비권고')?'warning':''}">${type}</span></div>
  <div class="location">${locator}</div><p>${text}</p></div>`).join('')}</section>
- <p class="notice">실제 진료에는 원문 권고와 국내 허가사항을 확인하세요.</p>
+ <p class="notice">요약은 원문 전체를 대신하지 않습니다. 실제 진료에는 원문 권고와 국내 허가사항을 확인하세요.</p>
  <div class="modal-actions">${outbound(g.url,g.format==='초록'?'초록 보기':g.format==='PDF'?'원문 PDF 보기':'원문 보기','primary')}${g.more?outbound(g.more[1],g.more[0],'secondary'):''}
- <span class="spacer"></span><button data-copy title="링크 복사" aria-label="링크 복사">${icon('link')}</button>${bookmark(g)}</div>`);
+ <span class="spacer"></span><button data-copy title="링크 복사" aria-label="링크 복사">${icon('link')}</button>${bookmark(g)}</div>
+ ${related.length?`<section class="related"><h3>함께 볼 만한 지침</h3><p>관련 질환을 함께 다루는 자료입니다.</p><div>${related.map(item=>`<a href="#guide/${item.id}"><span>${item.org} · ${year(item)}</span><strong>${item.title}</strong><small>${item.topics.filter(t=>g.topics.includes(t)).join(' · ')}</small></a>`).join('')}</div></section>`:''}`);
 }
 function showOrgs(){
  const list=Object.keys(societies).sort((a,b)=>societies[a].localeCompare(societies[b],'ko'));
