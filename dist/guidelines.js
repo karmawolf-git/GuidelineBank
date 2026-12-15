@@ -7,12 +7,18 @@ const products = {
   v: ['바세파','Icosapent ethyl','이코사펜트산에틸','Vascepa 이코사펜트에틸 이코사펜트 에틸 Ethyl icosapentate IPE EPA 중성지방 고중성지방혈증 오메가3']
 };
 const societies = {
-  ADA:'미국당뇨병학회', KSoLA:'한국지질·동맥경화학회', JSGE:'일본소화기학회', 'VA/DoD':'미국 보훈부·국방부', KSH:'대한고혈압학회', KPS:'대한통증학회',
+  ACR:'미국류마티스학회', ADA:'미국당뇨병학회', KSoLA:'한국지질·동맥경화학회', JSGE:'일본소화기학회', 'VA/DoD':'미국 보훈부·국방부', KSH:'대한고혈압학회', KPS:'대한통증학회',
   'ACC/AHA':'미국심장학회·미국심장협회', NICE:'영국 국립보건임상연구원', 'ESC/EAS':'유럽심장학회·유럽동맥경화학회',
   'AHA/ACC':'미국심장협회·미국심장학회', KDA:'대한당뇨병학회', NeuPSIG:'국제통증학회 신경병증성 통증 연구그룹', ESC:'유럽심장학회', KHUGSG:'대한상부위장관·헬리코박터학회'
 };
 // For each product, identify the kind of evidence, the locator and the scope of the reference.
 const guidelines = [
+{
+ id:'acr26',title:'손·고관절·무릎 골관절염 관리 권고',name:'2026 Osteoarthritis Guideline Summary',org:'ACR',date:'2026-09-14',region:'미국',topics:['골관절염'],color:'blue',kind:'지침 요약',
+ url:'https://rheumatology.org/osteoarthritis-guideline',more:['학회 발표 보기','https://rheumatology.org/press-releases/american-college-of-rheumatology-updates-osteoarthritis-guidance-reinforcing-personalized-comprehensive-care'],
+ summary:'손, 고관절 및 무릎 골관절염에 관한 2026년 개정 권고 요약입니다. 운동, 자기관리와 적절한 체중 관리, 환자별 치료 선택을 강조합니다.',
+ refs:{c:['계열 권고','2026년 지침 요약 · 약물치료','임상적으로 적절한 경우 국소 또는 경구 비스테로이드성 소염진통제 사용을 다룹니다. 동반질환과 잠재적 위해를 고려해 개별화해야 합니다.']}
+},
 {
  id:'ada27', title:'당뇨병 진료표준', name:'Standards of Care in Diabetes—2027', org:'ADA', date:'2026-12-14', edition:'2027', region:'미국', topics:['당뇨병','이상지질혈증','신경병증성 통증'], color:'navy',
  url:'https://professional.diabetes.org/standards-of-care', more:['개정 내용 보기','https://diabetes.org/newsroom/press-releases/american-diabetes-association-releases-standards-care-diabetes-2027'],
