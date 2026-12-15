@@ -1,0 +1,180 @@
+'use strict';
+const $ = id => document.getElementById(id);
+const icons = {
+  bookmark:'<path d="M6 4.7A1.7 1.7 0 0 1 7.7 3h8.6A1.7 1.7 0 0 1 18 4.7V21l-6-4-6 4Z"/>',
+  search:'<circle cx="10.7" cy="10.7" r="7.3"/><path d="m16.3 16.3 5 5"/>',
+  x:'<path d="m6 6 12 12M18 6 6 18"/>',
+  down:'<path d="m6 9 6 6 6-6"/>',
+  sort:'<path d="M7 20V4m-4 4 4-4 4 4m6-4v16m4-4-4 4-4-4"/>',
+  grid:'<rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/>',
+  list:'<path d="M8 5h13M8 12h13M8 19h13M3 5h.3M3 12h.3M3 19h.3" stroke-width="2.2"/>',
+  calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M7 3v4m10-4v4"/>',
+  external:'<path d="M14 4h6v6m0-6-9.5 9.5M10 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/>',
+  link:'<path d="m10 14 4-4m-4.7 7.6-1.2 1.2a4.2 4.2 0 0 1-6-6l4-4a4.2 4.2 0 0 1 6 0m2.6-2.4 1.2-1.2a4.2 4.2 0 1 1 6 6l-4 4a4.2 4.2 0 0 1-6 0"/>',
+  left:'<path d="m15 5-7 7 7 7"/>',right:'<path d="m9 5 7 7-7 7"/>',
+  reset:'<path d="M3 4v6h6M3.5 10A9 9 0 1 1 5 18"/>',
+  n:'<path d="M3.2 13C-2 5.8 6.8.1 12 6.3 17.2.1 26 5.8 20.8 13L12 21l-5.4-5"/><path d="M2 12h5l2.3-3.8 3.3 8 2.2-5.7 1.5 1.5H20"/>',
+  l:'<circle cx="11.5" cy="12" r="9.5"/><path d="M5.3 12.2c.3-2.5 1.2-4.1 3.3-5.2"/><circle cx="14.2" cy="9.5" r="2.1"/><circle cx="9.8" cy="15.3" r="2.1"/><path d="M16 15.4h.1"/>',
+  p:'<path d="M12 5a3.1 3.1 0 0 0-6.2.5A3.7 3.7 0 0 0 3.4 11a4 4 0 0 0 1 6.7A4 4 0 0 0 12 19V5Zm0 0a3.1 3.1 0 0 1 6.2.5 3.7 3.7 0 0 1 2.4 5.5 4 4 0 0 1-1 6.7A4 4 0 0 1 12 19M5.8 5.5q0 2 2 2.6M3.4 11q1.3-1 3 .6M8.3 15a3 3 0 0 1 3.7-2.9M18 6q0 2-2 2M20.6 11q-1.3-1-3 .6M16 15a3 3 0 0 0-4-2.8"/>',
+  c:'<path d="m14 3-3.2 5a3.6 3.6 0 0 0-.2 4.7 3.7 3.7 0 0 0 5.9-.8 3.5 3.5 0 0 0 .1-3L21 3M3 21l4-5a3.4 3.4 0 0 1 4.1-.7l2.4 1.3a2.2 2.2 0 0 1-.3 4.1L11 22M6 6l1.6 2M3 10l2.4.5m13.4 5 2.2 1"/>',
+  v:'<path d="M12 2C9 6.6 4.8 10.1 4.8 14.4a7.2 7.2 0 0 0 14.4 0C19.2 10.1 15 6.6 12 2Z"/><path d="M8 14.5a4 4 0 0 0 3.8 3.8"/>'
+};
+function icon(name) {return '<svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none">'+icons[name]+'</svg>'}
+document.querySelectorAll('[data-icon]').forEach(i=>i.innerHTML=icon(i.dataset.icon));
+$('waves').innerHTML=Array.from({length:22},(_,i)=>`<path d="M-20 ${260+i*6}C240 ${370+i*3} 395 ${180+i*7} 725 ${245+i*4}S1110 ${-45+i*14} 1460 ${95+i*7}"/>`).join('');
+const entries = Object.entries(products);
+$('products').innerHTML=`<button data-product="" class="all">${icon('grid')}전체 제품</button>`+entries.map(([id,[brand,ingredient]])=>`
+<button data-product="${id}" class="${id}"><span class="symbol">${icon(id)}</span><span>${brand}<small lang="en">${ingredient}</small></span></button>`).join('');
+function choices(id,first,opts) {
+  $(id).add(new Option(first,''));
+  opts.forEach(x=>$(id).add(new Option(x,x)));
+}
+choices('topic','전체 질환',[...new Set(guidelines.flatMap(g=>g.topics))].sort((a,b)=>a.localeCompare(b,'ko')));
+choices('region','전체 지역',['국내','해외','미국','유럽','영국','일본','국제']);
+function readLocal(k,fallback) {try{return JSON.parse(localStorage.getItem('gb:'+k))??fallback}catch{return fallback}}
+function saveLocal(k,v) {try{localStorage.setItem('gb:'+k,JSON.stringify(v));return true}catch{return false}}
+const stored=readLocal('saved',[]);
+const saved=new Set(guidelines.filter(g=>Array.isArray(stored)&&stored.includes(g.id)).map(g=>g.id));
+let product='', org='', onlySaved=false, page=1, view=readLocal('view','grid')==='list'?'list':'grid', timer, detail=null;
+const limit=9;
+const normalize=s=>s.toLowerCase().normalize('NFKC').replace(/[^a-z0-9가-힣αδ]/g,'');
+const year=g=>g.edition||g.date.slice(0,4);
+const date=g=>g.date.replaceAll('-','.');
+const tags=g=>Object.keys(g.refs).map(id=>`<span class="tag ${id}">${products[id][0]}${g.refs[id][0].includes('비권고')?' · 비권고':''}</span>`).join('');
+const terms=g=>normalize([g.name,g.title,g.org,societies[g.org],g.region,g.date,year(g),...g.topics,g.kind||'진료지침',g.summary,...Object.keys(g.refs).flatMap(k=>[...products[k],...g.refs[k]])].join(' '));
+const index=new Map(guidelines.map(g=>[g.id,terms(g)]));
+function matching() {
+ const q=$('query').value.trim().split(/\s+/).map(normalize).filter(Boolean);
+ const t=$('topic').value,r=$('region').value;
+ return guidelines.filter(g=>(!onlySaved||saved.has(g.id))&&(!product||g.refs[product])&&(!org||org===g.org)&&(!t||g.topics.includes(t))&&
+  (!r||(r==='해외'?g.region!=='국내':r===g.region))&&q.every(part=>index.get(g.id).includes(part)))
+ .sort((a,b)=>$('order').value==='abc'?a.title.localeCompare(b.title,'ko'):(a.date.localeCompare(b.date))*($('order').value==='new'?-1:1));
+}
+const cover=g=>`<div aria-hidden="true" class="cover ${g.color}"><div><b>${g.org}</b><span>${year(g)}</span></div><svg viewBox="0 0 100 100" fill="none" stroke="white" stroke-width="0.9">${Array.from({length:15},(_,i)=>`<path d="M-10 ${38+3*i}Q28 ${85+2*i} 62 ${42+3*i}T120 ${18+4*i}"/>`).join('')}</svg></div>`;
+const bookmark=g=>`<button data-save="${g.id}" class="save" aria-pressed="${saved.has(g.id)}" aria-label="${g.org} ${g.title} ${saved.has(g.id)?'보관함에서 삭제':'보관함에 저장'}" title="${saved.has(g.id)?'보관함에서 삭제':'보관함에 저장'}">${icon('bookmark')}</button>`;
+function card(g){
+ return `<article class="card">${cover(g)}
+ <div class="info"><div class="meta"><b>${g.org}</b><span>${year(g)}</span></div>
+ <h3><a href="#guide/${g.id}">${g.title}</a></h3>
+ <div class="byline">${societies[g.org]}</div><div class="tags">${tags(g)}</div></div>
+ ${bookmark(g)}</article>`;
+}
+function paint(reset=true) {
+ if(reset)page=1;
+ const results=matching(), pages=Math.ceil(results.length/limit);
+ page=Math.max(1,Math.min(page,pages));
+ $('count').textContent=saved.size;
+ $('clear').hidden=!$('query').value;
+ $('total').textContent=results.length;
+ $('heading').textContent=onlySaved?'내 보관함':$('query').value.trim()?'검색 결과':product?products[product][0]+' 가이드라인':org?org+' 가이드라인':'전체 가이드라인';
+ $('savedLink').setAttribute('aria-current',onlySaved?'page':'false');
+ $('homeLink').setAttribute('aria-current',onlySaved?'false':'page');
+ document.querySelectorAll('[data-product]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.product===product));
+ document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===view));
+ $('cards').className=view;
+ $('cards').innerHTML=results.slice((page-1)*limit,page*limit).map(card).join('');
+ const filters=[['org',org?societies[org]:''],['topic',$('topic').value],['region',$('region').value],['query',$('query').value.trim()]].filter(x=>x[1]);
+ $('applied').replaceChildren();
+ for(const [key,value] of filters){
+  const b=document.createElement('button');b.dataset.remove=key;b.textContent=value;b.insertAdjacentHTML('beforeend',icon('x'));b.setAttribute('aria-label',value+' 필터 해제');$('applied').appendChild(b);
+ }
+ $('applied').hidden=!filters.length;
+ if(filters.length)$('applied').insertAdjacentHTML('beforeend','<button data-reset>'+icon('reset')+'초기화</button>');
+ $('empty').hidden=!!results.length;
+ $('empty').innerHTML=onlySaved&&!saved.size?`${icon('bookmark')}<h3>보관한 가이드라인이 없습니다</h3><p>관심 있는 지침의 책갈피를 눌러 여기에 모아보세요.</p><a class="primary" data-home href="#home">가이드라인 찾기</a>`:`${icon('search')}<h3>일치하는 가이드라인이 없습니다</h3><p>다른 검색어를 입력하거나 필터를 해제해 보세요.</p><button class="primary" data-reset>검색 조건 초기화</button>`;
+ $('pages').innerHTML=pages<2?'':`<button data-page="${page-1}" aria-label="이전 페이지" ${page===1?'disabled':''}>${icon('left')}</button>`+Array.from({length:pages},(_,i)=>`<button data-page="${i+1}" aria-current="${i+1===page?'page':'false'}">${i+1}</button>`).join('')+`<button data-page="${page+1}" aria-label="다음 페이지" ${page===pages?'disabled':''}>${icon('right')}</button>`;
+}
+
+function reset(){
+ org=product=$('query').value=$('topic').value=$('region').value='';
+ $('order').value='new';paint();
+}
+function jump(){$('results').scrollIntoView({block:'start'});$('results').focus({preventScroll:true})}
+function announce(msg){
+ const t=$('toast');t.textContent=msg;t.classList.add('on');clearTimeout(timer);timer=setTimeout(()=>t.classList.remove('on'),2400);
+}
+const modal=$('modal');
+function show(html){
+ $('panel').innerHTML=html;
+ if(!modal.open)modal.showModal();
+ modal.scrollTop=0;
+}
+const outbound=(url,label,cl='')=>`<a class="${cl}" href="${url}" target="_blank" rel="noopener noreferrer">${label}${icon('external')}</a>`;
+function openGuide(g) {
+ detail=g;
+ show(`<div class="modal-top">${cover(g)}<div><div class="overline">${g.org} · ${g.region} · ${g.kind||'진료지침'}</div>
+ <h2 id="modalTitle">${year(g)} ${g.title}</h2><p>${societies[g.org]}</p></div></div>
+ <div class="source-title">${g.name}</div>
+ <p class="date">${icon('calendar')} 발행·개정 ${date(g)}<span>·</span>${g.topics.join(' / ')}</p>
+ <section class="body-text"><h3>주요 내용</h3><p>${g.summary}</p></section>
+ <section class="body-text"><h3>제품별 관련 내용</h3>${Object.entries(g.refs).map(([k,[type,locator,text]])=>`
+ <div class="note"><div><span class="tag ${k}">${products[k][0]}</span><strong>${products[k][2]}</strong><span class="level ${type.includes('비권고')?'warning':''}">${type}</span></div>
+ <div class="location">${locator}</div><p>${text}</p></div>`).join('')}</section>
+ <p class="notice">제품명은 탐색용 분류입니다. 실제 진료에는 원문 권고와 국내 허가사항을 확인하세요.</p>
+ <div class="modal-actions">${outbound(g.url,g.format==='초록'?'초록 보기':g.format==='PDF'?'원문 PDF 보기':'원문 보기','primary')}${g.more?outbound(g.more[1],g.more[0],'secondary'):''}
+ <span class="spacer"></span><button data-copy title="링크 복사" aria-label="링크 복사">${icon('link')}</button>${bookmark(g)}</div>`);
+}
+function showOrgs(){
+ const list=Object.keys(societies).sort((a,b)=>societies[a].localeCompare(societies[b],'ko'));
+ show(`<h2 id="modalTitle">학회별 보기</h2><p class="dialog-intro">발행기관을 선택하면 해당 기관의 자료만 볼 수 있습니다.</p>
+ <div class="orgs">${list.map(o=>`<button data-org="${o}"><b>${o}</b>${societies[o]}<span>${guidelines.filter(g=>g.org===o).length}건</span></button>`).join('')}</div>`);
+}
+function help(){
+ show(`<h2 id="modalTitle">이용 안내</h2>
+ <div class="body-text"><h3>어떤 자료를 찾을 수 있나요?</h3><p>다섯 제품과 관련된 국내외 주요 학회와 공공기관의 진료지침, 권고안, 의료기술평가를 선별했습니다. 제품명, 한글·영문 성분명, 질환명, 학회 약어를 검색할 수 있습니다.</p>
+ <h3>제품과 지침은 어떻게 연결되나요?</h3><p>‘성분 권고’는 해당 성분에 대한 권고, ‘계열 권고’는 같은 약물군에 대한 권고입니다. ‘성분 비교’와 ‘배경 설명’은 표나 해설에 등장하는 경우입니다. ‘관련 주제’는 해당 질환이나 치료 영역을 다루는 장으로 안내합니다. 비권고와 주의 사항도 함께 수록합니다.</p>
+ <h3>판본과 출처</h3><p>2026년 12월 15일에 확인한 자료입니다. 표지의 연도는 판본 기준이고, 최신순은 발행·개정 또는 학회 공개일 기준입니다. 새 판본은 수동으로 반영합니다. 표지는 구분을 위해 만든 이미지입니다. 원문 링크는 발행기관의 자료실, 학술지 또는 서지 정보로 연결되며 일부는 로그인이 필요할 수 있습니다.</p>
+ <h3>내 보관함</h3><p>책갈피를 누르면 이 브라우저에 저장됩니다. 다른 기기와 동기화되지 않으며 사이트 데이터를 삭제하면 보관함도 비워집니다.</p>
+ <h3>의료전문가를 위한 참고 자료</h3><p>검색을 위한 제품 분류가 특정 브랜드의 권고를 뜻하지 않습니다. 요약은 원문의 일부이며 국가별 허가사항과 급여 기준이 다를 수 있습니다. 개별 환자의 치료 결정에는 원문과 최신 국내 허가사항을 확인하세요.</p></div>`);
+}
+function route() {
+ const g=guidelines.find(item=>location.hash==='#guide/'+item.id);
+ if(g){openGuide(g);return}
+ detail=null;if(modal.open)modal.close();
+ const next=location.hash==='#saved';
+ if(next!==onlySaved){onlySaved=next;reset();window.scrollTo(0,0)}
+}
+function closeModal(){
+ if(detail){history.replaceState(null,'',onlySaved?'#saved':'#home');detail=null}
+ modal.close();
+}
+modal.addEventListener('cancel',e=>{e.preventDefault();closeModal()});
+modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeModal()}});
+window.addEventListener('hashchange',route);
+$('search').onsubmit=e=>{e.preventDefault();paint();jump()};
+$('query').oninput=()=>paint();
+$('clear').onclick=()=>{$('query').value='';paint();$('query').focus()};
+for(const k of ['order','region','topic'])$(k).onchange=()=>paint();
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('button,a');if(!b)return;
+ const d=b.dataset;
+ if('home' in d){onlySaved=false;reset();window.scrollTo(0,0)}
+ if(b.id==='savedLink'&&onlySaved){reset();window.scrollTo(0,0)}
+ if('product' in d){product=product===d.product?'':d.product;paint()}
+ if('reset' in d)reset();
+ if('remove' in d){if(d.remove==='org')org='';else $(d.remove).value='';paint()}
+ if(d.view){view=d.view;saveLocal('view',view);paint(false)}
+ if(d.page){page=Number(d.page);paint(false);jump()}
+ if(d.open==='help')help();
+ if(d.open==='societies')showOrgs();
+ if(d.org){closeModal();onlySaved=false;history.replaceState(null,'','#home');reset();org=d.org;paint();jump()}
+ if('close' in d)closeModal();
+ if(d.save){
+   const key=d.save;
+   if(saved.has(key))saved.delete(key);else saved.add(key);
+   const ok=saveLocal('saved',[...saved]);
+   paint(false);
+   if(detail){
+     b.outerHTML=bookmark(detail);
+     modal.querySelector('[data-save]').focus({preventScroll:true});
+   }else document.querySelector('[data-save="'+key+'"]')?.focus({preventScroll:true});
+   announce(ok?(saved.has(key)?'내 보관함에 저장했습니다.':'보관함에서 삭제했습니다.'):'브라우저 저장이 차단되어 이번 화면에서만 유지됩니다.');
+ }
+ if('copy' in d){
+   try{await navigator.clipboard.writeText(location.href);announce('가이드라인 링크를 복사했습니다.')}
+   catch{window.prompt('아래 링크를 복사하세요.',location.href)}
+ }
+});
+modal.addEventListener('close',()=>document.body.append($('toast')));
+new MutationObserver(()=>{if(modal.open)modal.append($('toast'))}).observe(modal,{attributes:true,attributeFilter:['open']});
+paint();route();
