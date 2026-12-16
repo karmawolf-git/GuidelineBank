@@ -107,6 +107,17 @@ function show(html){
  modal.scrollTop=0;
 }
 const outbound=(url,label,cl='')=>`<a class="${cl}" href="${url}" target="_blank" rel="noopener noreferrer">${label}${icon('external')}</a>`;
+function referenceAccess(g,key) {
+ const ref=referenceLinks[g.id]?.[key];
+ if(!ref) {
+  const label=g.id==='ada27'?'학회 목차 열기':g.format==='초록'?'원문 초록 열기':g.id==='ksh26'?'학회 자료실 열기':'발행기관 원문 열기';
+  return `<div class="reference-access"><p>발행기관 원문에서 위에 표시된 위치를 확인하세요.</p>${outbound(g.url,label,'reference-link')}</div>`;
+ }
+ const facts=ref.facts?`<div class="reference-facts"><div class="reference-facts-title">아토르바스타틴 · 영문 요약본의 수치</div><dl>${ref.facts.map(([label,value])=>`<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl><p>아래 자료에서 해당 표를 확인할 수 있습니다. 수치는 영문 표를 번역해 정리했습니다.</p></div>`:'';
+ const comparison=ref.comparison?`<div class="statin-comparison"><h4>스타틴별 약리 특성 비교</h4><p>2026년 학회 영문 요약본 12쪽의 일부 항목을 번역해 재구성했습니다.</p><div class="comparison-scroll" role="region" aria-label="스타틴 약리 특성 비교표" tabindex="0"><table><thead><tr><th scope="col">성분</th><th scope="col">대사</th><th scope="col">반감기</th><th scope="col">신장 배설 비율</th></tr></thead><tbody>${ref.comparison.map(([name,metabolism,halfLife,renal])=>`<tr><th scope="row">${name}</th><td>${metabolism}</td><td>${halfLife}</td><td>${renal}</td></tr>`).join('')}</tbody></table></div><p class="comparison-hint">표를 좌우로 움직여 전체 내용을 확인할 수 있습니다.</p></div>`:'';
+ const preview=ref.preview?`<details class="reference-preview"><summary>${g.id==='ksola26'?'영문 비교표를':'원문 PDF를'} 이 화면에서 보기</summary><p>발행기관 원본을 불러옵니다. 브라우저에서 표시되지 않으면 위의 링크를 이용하세요.</p><iframe loading="lazy" title="${g.title} 관련 원문" src="${ref.url}" referrerpolicy="no-referrer"></iframe></details>`:'';
+ return `<div class="reference-access">${facts}${comparison}<p>${ref.note}</p><div class="reference-links">${outbound(ref.url,ref.label,'reference-link')}${ref.extraUrl?outbound(ref.extraUrl,ref.extraLabel,'reference-link secondary-reference'):''}</div>${preview}</div>`;
+}
 function sourceAccess(g) {
  const primaryLabel=g.id==='ada27'?'2027년판 목차 열기':g.id==='neupsig25'?'PubMed 초록 열기':g.id==='ksola26'||g.id==='kda25'||g.id==='ksh26'?'학회 자료실 열기':g.format==='PDF'?'원문 PDF 열기':'원문 열기';
  const moreLabel=g.id==='ksola26'||g.id==='kda25'?'학회 PDF 다운로드':g.more?.[0];
@@ -157,7 +168,7 @@ function openGuide(g) {
  <aside class="clinical-note"><strong>적용할 때 확인하세요</strong><p>${expanded.caution}</p></aside>
  <section class="body-text"><h3>관련 약제와 근거</h3>${Object.entries(g.refs).map(([k,[type,locator,text]])=>`
  <div class="note"><div><strong>${g.id==='acr26'?'비스테로이드성 소염진통제':products[k][2]}</strong><span class="level ${type.includes('비권고')?'warning':''}">${type}</span></div>
- <div class="location">${locator}</div><p>${text}</p></div>`).join('')}</section>
+ <div class="location">${locator}</div><p>${text}</p>${referenceAccess(g,k)}</div>`).join('')}</section>
  <p class="notice">요약은 원문 전체를 대신하지 않습니다. 실제 진료에는 원문 권고와 국내 허가사항을 확인하세요.</p>
  <div class="modal-actions">${outbound(g.url,g.format==='초록'?'초록 보기':g.format==='PDF'?'원문 PDF 보기':'원문 보기','primary')}${g.more?outbound(g.more[1],g.more[0],'secondary'):''}
  <span class="spacer"></span><button data-copy title="링크 복사" aria-label="링크 복사">${icon('link')}</button>${bookmark(g)}</div>
