@@ -47,7 +47,7 @@ const limit=9;
 const normalize=s=>s.toLowerCase().normalize('NFKC').replace(/[^a-z0-9가-힣αδ]/g,'');
 const year=g=>g.edition||g.date.slice(0,4);
 const date=g=>g.date.replaceAll('-','.');
-const tags=g=>g.topics.map((topic,i)=>`<span class="tag ${['n','l','p','c','v'][i%5]}">${topic}</span>`).join('')+(Object.values(g.refs).some(r=>r[0].includes('비권고'))?'<span class="level warning">비권고 포함</span>':'');
+const tags=g=>g.topics.map((topic,i)=>`<span class="tag ${['n','l','p','c','v'][i%5]}">${topic}</span>`).join('')+(g.historical?'<span class="historical-badge">2010년 과거 지침</span>':'')+(Object.values(g.refs).some(r=>r[0].includes('비권고'))?'<span class="level warning">비권고 포함</span>':'');
 const terms=g=>normalize([g.name,g.title,g.org,societies[g.org],g.region,g.date,year(g),...g.topics,g.kind||'진료지침',g.summary,...Object.keys(g.refs).flatMap(k=>[...products[k],...g.refs[k]])].join(' '));
 const index=new Map(guidelines.map(g=>[g.id,terms(g)]));
 function matching() {
@@ -158,6 +158,17 @@ function clinicalInfographic(g) {
  <div class="info-graphic-grid">${v.items.map(([label,value,description])=>`<div class="info-graphic-item"><span>${label}</span><strong>${value}</strong><p>${description}</p></div>`).join('')}</div>
  <div class="info-graphic-note"><b>함께 확인</b><p>${v.note}</p></div><figcaption>지침 내용을 이해하기 쉽게 재구성한 요약입니다. ${outbound(g.url,`원문 확인 · ${v.ref}`)}</figcaption></figure>`;
 }
+function osteoarthritisComparison(g) {
+ if(!['kks10','acr26','va26'].includes(g.id)) return '';
+ const comparisons=[
+  {id:'kks10',title:'대한슬관절학회',year:'2010',scope:'무릎 골관절염',base:'비약물적 치료를 기본으로 유지하고 운동과 체중 관리 교육을 다룹니다.',medicine:'약물치료를 보존적 치료에 추가하며, 환자별 위험을 고려합니다.',source:'https://www.koa.or.kr/upload/journal/2/2_2010002201_015364.pdf#page=3',sourceLabel:'2010 원문 · PDF 3쪽'},
+  {id:'acr26',title:'미국류마티스학회',year:'2026',scope:'손·고관절·무릎 골관절염',base:'운동, 자기관리와 적절한 체중 관리를 강조합니다.',medicine:'임상적으로 적절한 경우 국소·경구 NSAID를 사용합니다.',source:'https://rheumatology.org/press-releases/american-college-of-rheumatology-updates-osteoarthritis-guidance-reinforcing-personalized-comprehensive-care',sourceLabel:'2026 학회 발표'},
+  {id:'va26',title:'미국 VA/DoD',year:'2026',scope:'고관절·무릎 골관절염의 비수술적 관리',base:'자가관리와 운동, 과체중·비만 환자의 체중 감량을 다룹니다.',medicine:'무릎의 국소 NSAID와 고관절·무릎의 경구 NSAID 또는 아세트아미노펜을 각각 약하게 권고합니다.',source:'https://www.healthquality.va.gov/HEALTHQUALITY/guidelines/CD/OA/Osteoarthritis-CPG_2026-Guideline_final_20260618.pdf#page=24',sourceLabel:'2026 원문 · PDF 24쪽'}
+ ];
+ return `<section class="oa-compare" aria-labelledby="oa-compare-title"><div class="oa-compare-heading"><span>국내 · 해외 지침 비교</span><h3 id="oa-compare-title">무릎 골관절염 관리, 함께 살펴보기</h3><p>2010년 국내 지침과 2026년 해외 지침의 일부 내용을 나란히 정리했습니다.</p></div>
+ <div class="oa-compare-grid">${comparisons.map(c=>`<article class="oa-compare-card ${c.id===g.id?'is-current':''}"><div class="oa-compare-meta"><span>${c.year}</span>${c.id==='kks10'?'<b>과거 지침</b>':''}</div><h4>${c.title}</h4><dl><div><dt>대상 범위</dt><dd>${c.scope}</dd></div><div><dt>기본 관리</dt><dd>${c.base}</dd></div><div><dt>약물치료</dt><dd>${c.medicine}</dd></div></dl><div class="oa-compare-links"><a href="#guide/${c.id}">${c.id===g.id?'현재 지침':'사이트 상세 보기'}</a>${outbound(c.source,c.sourceLabel)}</div></article>`).join('')}</div>
+ <p class="oa-compare-caution">발행 시기·대상 관절·권고 방법이 달라 단순한 우열이나 일대일 변경으로 해석할 수 없습니다. 2010년 지침은 과거 자료이며 최신 원문과 국내 허가사항을 함께 확인하세요.</p></section>`;
+}
 function openGuide(g) {
  detail=g;
  const expanded=guidelineDetails[g.id];
@@ -166,11 +177,13 @@ function openGuide(g) {
  <h2 id="modalTitle">${year(g)} ${g.title}</h2><p>${societies[g.org]}</p></div></div>
  <div class="source-title">${g.name}</div>
  <p class="date">${icon('calendar')} 발행·개정 ${date(g)}<span>·</span>${g.topics.join(' / ')}</p>
+ ${g.historical?'<aside class="historical-notice"><strong>2010년 발표된 과거 지침</strong><p>현재 진료에 그대로 적용하기보다 최신 지침 및 국내 허가사항과 함께 확인하세요.</p></aside>':''}
  ${sourceAccess(g)}
  <section class="detail-intro"><div class="eyebrow">GUIDELINE OVERVIEW</div><h3>이 지침은 무엇을 다루나요?</h3><p>${expanded.overview}</p></section>
  <div class="quick-facts"><div><span>적용 대상</span><strong>${expanded.audience}</strong></div><div><span>발행기관</span><strong>${societies[g.org]}</strong></div><div><span>관련 질환</span><strong>${g.topics.join(' · ')}</strong></div></div>
  ${visual(g)}
  ${clinicalInfographic(g)}
+ ${osteoarthritisComparison(g)}
  <section class="detail-section"><div class="section-heading"><div><div class="eyebrow">KEY RECOMMENDATIONS</div><h3>핵심 내용 한눈에 보기</h3></div><span>내용별 원문 위치 포함</span></div>
  <div class="table-wrap"><table class="detail-table"><thead><tr><th scope="col">구분</th><th scope="col">주요 내용</th><th scope="col">원문 위치</th></tr></thead><tbody>${expanded.rows.map(([label,content,locator])=>`<tr><th scope="row">${label}</th><td>${content}</td><td>${locator}</td></tr>`).join('')}</tbody></table></div></section>
  <aside class="clinical-note"><strong>적용할 때 확인하세요</strong><p>${expanded.caution}</p></aside>

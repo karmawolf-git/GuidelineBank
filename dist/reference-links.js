@@ -1,6 +1,7 @@
 // Direct links are publisher-hosted. The Korean KSoLA full text is an attachment;
 // its English summary has an independently verified statin comparison on page 12.
 const referenceLinks = {
+ kks10:{c:{url:'https://www.koa.or.kr/upload/journal/2/2_2010002201_015364.pdf#page=4',label:'세레콕시브 설명 · PDF 4쪽',preview:true,note:'2010년 지침 본문 72쪽의 약물 안전성 설명과 권고 23~25입니다. PDF 쪽수와 본문 인쇄 쪽수가 다릅니다.',extraUrl:'https://www.koa.or.kr/upload/journal/2/2_2010002201_015364.pdf#page=3',extraLabel:'치료 알고리즘과 표 · PDF 3쪽'}},
  ksola26:{
   l:{url:'https://icola.org/eng/pub/images/Korean%20Guidelines%20for%20the%20Management%20of%20Dyslipi8demia_2026.pdf#page=12',
      label:'영문 비교표 원문 열기 · 12쪽',preview:true,

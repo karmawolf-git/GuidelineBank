@@ -1,0 +1,17 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const files = ['dist/guidelines.js','dist/details.js','dist/visuals.js','dist/reference-links.js'];
+const source = files.map(file => fs.readFileSync(file, 'utf8')).join('\n');
+const data = vm.runInNewContext(source + '\n({guidelines,guidelineDetails,guidelineVisuals,referenceLinks,societies})');
+const entry = data.guidelines.find(g => g.id === 'kks10');
+assert.ok(entry && entry.org === 'KKS' && entry.region === '국내');
+assert.equal(entry.date, '2010-03');
+assert.equal(entry.historical, true);
+assert.equal(data.societies.KKS, '대한슬관절학회');
+assert.ok(data.guidelineDetails.kks10.caution.includes('2010'));
+assert.ok(data.guidelineVisuals.kks10.note.includes('2010'));
+assert.ok(data.referenceLinks.kks10.c.url.endsWith('#page=4'));
+assert.ok(data.referenceLinks.kks10.c.extraUrl.endsWith('#page=3'));
+for (const id of ['acr26','va26']) assert.ok(data.guidelines.some(g => g.id === id && g.date.startsWith('2026')));
+console.log('2010 Korean knee guideline, source pages and 2026 comparison entries are present.');

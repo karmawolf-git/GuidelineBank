@@ -1,6 +1,7 @@
 // Visual notes summarize each guideline, not a patient-specific treatment pathway.
 // Range endpoints and context must be verified against the linked primary source.
 const guidelineVisuals = {
+ kks10:{title:'2010년 지침의 무릎 골관절염 관리',items:[['기본','평가와 운동','통증·기능 평가 및 비약물 치료'],['약물','추가 치료','NSAID 등 환자별 약물 선택'],['주의','안전성 검토','위장관·신장·심혈관 위험']],ref:'본문 69~72쪽 · 권고 1~4, 19~25',note:'2010년 발표 당시의 내용입니다. 아래 최신 해외 지침과 함께 비교하세요.'},
  ksola26:{kind:'range',range:[135,499],heading:'이코사펜트에틸 병용을 고려하는 중성지방 범위',subtitle:'국내 지침 · 고중성지방혈증 권고표',context:'죽상경화성 심혈관질환 또는 고위험 당뇨병 환자에서 스타틴 치료에도 중성지방이 지속되는 경우',ref:'본문 54·110쪽 · 고중성지방혈증 권고표'},
  acc26:{kind:'range',range:[150,499],heading:'이코사펜트에틸 추가를 고려할 수 있는 중성지방 범위',subtitle:'미국 ACC/AHA · 고중성지방혈증 권고 4',context:'50세 이상으로 임상적 ASCVD 또는 당뇨병과 추가 위험인자가 있고, 최대 내약 스타틴 치료 중 LDL-C가 100 mg/dL 미만인 경우',ref:'고중성지방혈증 관리 · 권고 4'},
  esc25:{kind:'range',range:[135,499],heading:'이코사펜트에틸 병용을 고려하는 공복 중성지방 범위',subtitle:'유럽 ESC/EAS · 2025 부분 개정',context:'스타틴 치료에도 공복 중성지방이 높은 심혈관 고위험 또는 초고위험 환자',ref:'권고표 5 · 고중성지방혈증'},
