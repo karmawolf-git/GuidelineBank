@@ -151,6 +151,13 @@ function visual(g) {
  <div class="visual-cards">${v.items.map(([label,title,description])=>`<div class="visual-card"><div class="visual-symbol">${icon(symbol)}</div><span>${label}</span><strong>${title}</strong><p>${description}</p></div>`).join('')}</div>
  ${v.note?`<p class="visual-note">${v.note}</p>`:''}<figcaption>지침 내용을 요약한 그림입니다. ${source}</figcaption></figure>`;
 }
+function clinicalInfographic(g) {
+ const v=clinicalInfographics[g.id];
+ if(!v) return '';
+ return `<figure class="clinical-infographic"><div class="info-graphic-head"><div><span class="info-graphic-kicker">한눈에 보는 핵심 조건</span><h3>${v.title}</h3><p>${v.intro}</p></div><span class="info-graphic-mark" aria-hidden="true">${icon('grid')}</span></div>
+ <div class="info-graphic-grid">${v.items.map(([label,value,description])=>`<div class="info-graphic-item"><span>${label}</span><strong>${value}</strong><p>${description}</p></div>`).join('')}</div>
+ <div class="info-graphic-note"><b>함께 확인</b><p>${v.note}</p></div><figcaption>지침 내용을 이해하기 쉽게 재구성한 요약입니다. ${outbound(g.url,`원문 확인 · ${v.ref}`)}</figcaption></figure>`;
+}
 function openGuide(g) {
  detail=g;
  const expanded=guidelineDetails[g.id];
@@ -163,6 +170,7 @@ function openGuide(g) {
  <section class="detail-intro"><div class="eyebrow">GUIDELINE OVERVIEW</div><h3>이 지침은 무엇을 다루나요?</h3><p>${expanded.overview}</p></section>
  <div class="quick-facts"><div><span>적용 대상</span><strong>${expanded.audience}</strong></div><div><span>발행기관</span><strong>${societies[g.org]}</strong></div><div><span>관련 질환</span><strong>${g.topics.join(' · ')}</strong></div></div>
  ${visual(g)}
+ ${clinicalInfographic(g)}
  <section class="detail-section"><div class="section-heading"><div><div class="eyebrow">KEY RECOMMENDATIONS</div><h3>핵심 내용 한눈에 보기</h3></div><span>내용별 원문 위치 포함</span></div>
  <div class="table-wrap"><table class="detail-table"><thead><tr><th scope="col">구분</th><th scope="col">주요 내용</th><th scope="col">원문 위치</th></tr></thead><tbody>${expanded.rows.map(([label,content,locator])=>`<tr><th scope="row">${label}</th><td>${content}</td><td>${locator}</td></tr>`).join('')}</tbody></table></div></section>
  <aside class="clinical-note"><strong>적용할 때 확인하세요</strong><p>${expanded.caution}</p></aside>

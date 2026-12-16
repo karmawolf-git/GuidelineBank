@@ -213,6 +213,46 @@ dialog::backdrop{background:#0b263c69;backdrop-filter:blur(3px)}
 .range-explainer strong{font-size:1.06rem;color:#006f68}.range-explainer span{font-size:.88rem;color:#516c77}
 .range-context{background:#fff;border-radius:9px;padding:12px 14px;margin-bottom:15px;font-size:.92rem;color:#405b68;line-height:1.6}
 .range-context b{display:block;color:#183c45;font-size:.9rem}
+/* More prominent, readable summaries without turning clinical alternatives into a flowchart. */
+.guide-visual{border-color:#b7ded9;background:linear-gradient(140deg,#f5fcfb 0%,#e5f5f3 100%);box-shadow:0 8px 24px #145a5310}
+.guide-visual h3{font-size:1.25rem;color:#173b46}
+.visual-kicker{display:inline-flex;align-items:center;gap:7px;font-size:.875rem}
+.visual-kicker:before{content:"";display:block;width:8px;height:8px;border-radius:50%;background:#008d80}
+.visual-unit{font-size:.875rem;color:#46636d;font-weight:600}
+.visual-card{position:relative;padding:17px 15px;border-color:#cde3df;border-radius:12px;box-shadow:0 5px 14px #164e4b0d}
+.visual-card strong{font-size:1.08rem;color:#163f45}
+.visual-card p{font-size:.95rem;color:#405d66}
+.visual-symbol{width:42px;height:42px;border-radius:12px;background:#daf1ed;color:#007c72}
+.range-display{margin:4px 0 0;padding-top:48px}
+.range-track{height:20px;background:#cde4e1}
+.range-band{background:linear-gradient(90deg,#13ad9c,#00776f);box-shadow:0 4px 9px #00766f2b}
+.range-value{font-size:1.18rem;bottom:29px}
+.range-context{border:1px solid #cfe7e3;padding:14px 16px}
+.clinical-infographic{margin:18px 0 0;padding:0;overflow:hidden;border:1px solid #c9dedc;border-radius:16px;background:#f3f9f8;color:#173e47;box-shadow:0 8px 24px #174e4910}
+.info-graphic-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:22px 24px;background:#124f50;color:#fff}
+.info-graphic-head h3{margin:7px 0;font-size:1.26rem;line-height:1.4;letter-spacing:-.015em}
+.info-graphic-head p{color:#e0f1ed;font-size:.95rem;line-height:1.55}
+.info-graphic-kicker{font-size:.85rem;font-weight:750;color:#a4e6d8;letter-spacing:.02em}
+.info-graphic-mark{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:11px;background:#ffffff1a;color:#d5f6eb}
+.info-graphic-mark svg{width:21px;height:21px}
+.info-graphic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:17px 18px 0}
+.info-graphic-item{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;min-height:122px;padding:16px;border:1px solid #d5e8e4;border-radius:11px;background:#fff}
+.info-graphic-item>span{font-size:.85rem;font-weight:730;color:#00766f}
+.info-graphic-item strong{font-size:1.19rem;line-height:1.35;color:#173d45;overflow-wrap:anywhere}
+.info-graphic-item p{font-size:.94rem;line-height:1.5;color:#526b73}
+.info-graphic-note{display:flex;gap:10px;margin:14px 18px 0;padding:12px 14px;border-radius:9px;background:#e4f2ef;color:#294f51;font-size:.93rem;line-height:1.55}
+.info-graphic-note b{flex:none;color:#006d65}.info-graphic-note p{margin:0}
+.clinical-infographic figcaption{margin:14px 18px 0;padding:12px 0 15px;border-top:1px solid #d5e8e4;font-size:.84rem;line-height:1.6;color:#59727b}
+.clinical-infographic figcaption a{display:inline-flex;align-items:center;gap:4px;color:#006f68;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.clinical-infographic figcaption svg{width:13px;height:13px}
+@media(max-width:600px){
+ .info-graphic-head{padding:19px 17px}.info-graphic-head h3{font-size:1.14rem}
+ .info-graphic-mark{width:37px;height:37px}.info-graphic-grid{gap:8px;padding:12px 12px 0}
+ .info-graphic-item{min-height:112px;padding:13px 11px}.info-graphic-item strong{font-size:1.05rem}
+ .info-graphic-item p{font-size:.9rem}.info-graphic-note{margin:12px 12px 0;display:block}
+ .info-graphic-note b{display:block;margin-bottom:3px}.clinical-infographic figcaption{margin:12px 12px 0}
+}
+@media(max-width:360px){.info-graphic-grid{grid-template-columns:1fr}.info-graphic-item{min-height:0}}
 .detail-section{margin-top:30px}
 .section-heading{display:flex;align-items:end;justify-content:space-between;gap:10px;margin-bottom:12px}
 .section-heading h3{margin-bottom:0}
