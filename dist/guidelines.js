@@ -56,7 +56,7 @@ const guidelines = [
 {
  id:'kps26',title:'난치성 대상포진 후 신경통 관리 지침',name:'Clinical practice guidelines for the management of refractory postherpetic neuralgia by the Korean Pain Society',org:'KPS',date:'2026-04-01',region:'국내',topics:['신경병증성 통증','대상포진 후 신경통'],color:'violet',
  url:'https://pmc.ncbi.nlm.nih.gov/articles/PMC13061597/',
- summary:'대상포진 후 신경통의 초기 약물치료에도 통증이 지속될 때 고려할 수 있는 추가 치료를 검토합니다.',
+ summary:'1차 약물치료에도 대상포진 발진 후 1개월을 초과해 NRS 4점 이상의 통증이 지속되는 환자의 추가 치료를 검토합니다.',
  refs:{p:['배경 설명','서론 · 2절 및 4절','프레가발린을 기존 1차 치료제 중 하나로 소개합니다. 이 지침의 권고는 초기 약물치료에 충분히 반응하지 않은 환자의 후속 치료에 관한 것입니다.']}
 },
 {
@@ -69,7 +69,7 @@ const guidelines = [
  id:'ng136',title:'성인 고혈압의 진단과 관리',name:'Hypertension in adults: diagnosis and management (NG136)',org:'NICE',date:'2026-02-26',region:'영국',topics:['고혈압'],color:'blue',
  url:'https://www.nice.org.uk/guidance/ng136/chapter/Recommendations',
  summary:'연령, 제2형 당뇨병 유무와 가족의 출신 배경에 따라 고혈압 치료를 시작하고 단계적으로 약제를 추가하는 방법을 다룹니다.',
- refs:{n:['계열 권고','NG136 · 권고 1.4.35~1.4.37','제2형 당뇨병이 없고 55세 이상이거나 흑인 아프리카계 또는 아프리카·카리브계인 성인 등 해당 조건에서 첫 단계 약제로 칼슘통로차단제를 제시합니다.']}
+ refs:{n:['계열 권고','NG136 · 권고 1.4.35~1.4.37','제2형 당뇨병이 없는 성인 중 55세 이상이거나, 연령과 관계없이 흑인 아프리카계 또는 아프리카·카리브계 가족 배경을 가진 경우 첫 단계 약제로 칼슘통로차단제를 제시합니다.']}
 },
 {
  id:'esc25',title:'이상지질혈증 관리 지침 부분 개정',name:'2025 Focused Update of the 2019 ESC/EAS Guidelines for the management of dyslipidaemias',org:'ESC/EAS',date:'2025-08-29',region:'유럽',topics:['이상지질혈증','고중성지방혈증'],color:'teal',

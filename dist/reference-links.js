@@ -20,8 +20,8 @@ const referenceLinks = {
  },
  va26:{c:{url:'https://www.healthquality.va.gov/HEALTHQUALITY/guidelines/CD/OA/Osteoarthritis-CPG_2026-Guideline_final_20260618.pdf#page=44',label:'원문 PDF 44쪽 열기',preview:true,note:'관련 근거와 권고가 있는 원문 PDF 44쪽입니다.'}},
  acc26:{
-  l:{url:'https://www.ahajournals.org/doi/pdf/10.1161/CIR.0000000000001423#page=27',label:'스타틴 강도 표 · PDF 27쪽',note:'원문 PDF 표 6으로 연결합니다. 발행기관의 접속 제한이 있을 수 있습니다.'},
-  v:{url:'https://www.ahajournals.org/doi/pdf/10.1161/CIR.0000000000001423#page=75',label:'고중성지방혈증 권고 · PDF 75쪽',note:'원문 PDF의 고중성지방혈증 관리 권고로 연결합니다. 발행기관의 접속 제한이 있을 수 있습니다.'}
+  l:{url:'https://www.ahajournals.org/doi/pdf/10.1161/CIR.0000000000001423#page=27',label:'스타틴 강도 표 · PDF 27쪽',note:'원문 PDF 표 6으로 연결합니다. 발행기관의 접속 제한이 있을 수 있습니다.',extraUrl:'https://pubmed.ncbi.nlm.nih.gov/41824552/',extraLabel:'PubMed 서지 정보와 원문 링크'},
+  v:{url:'https://www.ahajournals.org/doi/pdf/10.1161/CIR.0000000000001423#page=75',label:'고중성지방혈증 권고 · PDF 75쪽',note:'원문 PDF의 고중성지방혈증 관리 권고로 연결합니다. 발행기관의 접속 제한이 있을 수 있습니다.',extraUrl:'https://pubmed.ncbi.nlm.nih.gov/41824552/',extraLabel:'PubMed 서지 정보와 원문 링크'}
  },
  ng136:{n:{url:'https://www.nice.org.uk/guidance/ng136/resources/hypertension-in-adults-diagnosis-and-managementpdf-66141722710213#page=20',label:'NICE 원문 PDF 20쪽 열기',note:'권고 1.4.35~1.4.37이 있는 쪽입니다.'}},
  ng226:{c:{url:'https://www.nice.org.uk/guidance/ng226/resources/osteoarthritis-in-over-16s-diagnosis-and-management-pdf-66143839026373#page=12',label:'NICE 원문 PDF 12쪽 열기',note:'약물치료 권고 1.4.1~1.4.4가 있는 쪽입니다.'}},
