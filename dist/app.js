@@ -107,6 +107,25 @@ function show(html){
  modal.scrollTop=0;
 }
 const outbound=(url,label,cl='')=>`<a class="${cl}" href="${url}" target="_blank" rel="noopener noreferrer">${label}${icon('external')}</a>`;
+function visual(g) {
+ const v=guidelineVisuals[g.id];
+ if (!v) return '';
+ const heading=v.kind==='range'?v.heading:v.title;
+ const source=`<a href="${g.url}" target="_blank" rel="noopener noreferrer">원문 확인 · ${v.ref}${icon('external')}</a>`;
+ if(v.kind==='range'){
+  const [min,max]=v.range, start=min/600*100, width=(max-min)/600*100;
+  return `<figure class="guide-visual range-visual" aria-label="${heading}. ${min}에서 ${max} mg/dL. ${v.context}">
+   <div class="visual-top"><span class="visual-kicker">기준 범위</span><span class="visual-unit">중성지방 · mg/dL</span></div>
+   <h3>${heading}</h3><p class="visual-sub">${v.subtitle}</p>
+   <div class="range-display" aria-hidden="true"><div class="range-track"><div class="range-band" style="left:${start}%;width:${width}%"><span class="range-value start">${min}</span><span class="range-value end">${max}</span></div></div><div class="range-scale"><span>0</span><span>600</span></div></div>
+   <div class="range-explainer"><strong>${min}–${max} mg/dL</strong><span>권고에 제시된 수치 범위</span></div>
+   <p class="range-context"><b>함께 충족할 조건</b> ${v.context}</p><figcaption>그래프의 0과 600은 표시 범위이며 치료 목표가 아닙니다. 수치 외의 조건을 함께 확인하세요. ${source}</figcaption></figure>`;
+ }
+ const symbol=g.topics.some(t=>t.includes('신경')||t==='요통')?'p':g.topics.includes('고혈압')?'n':g.topics.includes('골관절염')||g.topics.includes('소화성궤양')?'c':'l';
+ return `<figure class="guide-visual"><div class="visual-top"><span class="visual-kicker">핵심 내용 그림</span><span class="visual-unit">${g.org} · ${year(g)}</span></div><h3>${v.title}</h3>
+ <div class="visual-cards">${v.items.map(([label,title,description])=>`<div class="visual-card"><div class="visual-symbol">${icon(symbol)}</div><span>${label}</span><strong>${title}</strong><p>${description}</p></div>`).join('')}</div>
+ ${v.note?`<p class="visual-note">${v.note}</p>`:''}<figcaption>지침 내용을 요약한 그림입니다. ${source}</figcaption></figure>`;
+}
 function openGuide(g) {
  detail=g;
  const expanded=guidelineDetails[g.id];
@@ -117,6 +136,7 @@ function openGuide(g) {
  <p class="date">${icon('calendar')} 발행·개정 ${date(g)}<span>·</span>${g.topics.join(' / ')}</p>
  <section class="detail-intro"><div class="eyebrow">GUIDELINE OVERVIEW</div><h3>이 지침은 무엇을 다루나요?</h3><p>${expanded.overview}</p></section>
  <div class="quick-facts"><div><span>적용 대상</span><strong>${expanded.audience}</strong></div><div><span>발행기관</span><strong>${societies[g.org]}</strong></div><div><span>관련 질환</span><strong>${g.topics.join(' · ')}</strong></div></div>
+ ${visual(g)}
  <section class="detail-section"><div class="section-heading"><div><div class="eyebrow">KEY RECOMMENDATIONS</div><h3>핵심 내용 한눈에 보기</h3></div><span>내용별 원문 위치 포함</span></div>
  <div class="table-wrap"><table class="detail-table"><thead><tr><th scope="col">구분</th><th scope="col">주요 내용</th><th scope="col">원문 위치</th></tr></thead><tbody>${expanded.rows.map(([label,content,locator])=>`<tr><th scope="row">${label}</th><td>${content}</td><td>${locator}</td></tr>`).join('')}</tbody></table></div></section>
  <aside class="clinical-note"><strong>적용할 때 확인하세요</strong><p>${expanded.caution}</p></aside>
