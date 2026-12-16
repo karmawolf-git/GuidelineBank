@@ -160,6 +160,22 @@ dialog::backdrop{background:#0b263c69;backdrop-filter:blur(3px)}
 .source-title{margin:22px 0 8px;word-break:normal}
 .date{display:flex;flex-wrap:wrap;gap:7px;border-bottom:1px solid var(--line);padding-bottom:20px}
 .date svg{width:17px}
+.source-access{display:flex;gap:15px;margin-top:23px;padding:21px;border:1px solid #b7dcd7;border-radius:13px;background:#f2fbf9}
+.source-icon{display:grid;place-items:center;flex:none;width:43px;height:43px;border-radius:11px;background:#d9f1ed;color:#007e75}
+.source-icon svg{width:21px;height:21px}
+.source-main{min-width:0;flex:1}
+.source-caption{color:#087f78;font-size:.83rem;font-weight:700}
+.source-main h3{font-size:1.13rem;margin:5px 0}
+.source-main>p,.source-preview p{color:#536f78;font-size:.9rem;line-height:1.55}
+.source-links{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.source-links a{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 14px;border-radius:8px;font-size:.92rem;font-weight:680;line-height:1.25}
+.source-links a svg{width:16px;height:16px}
+.source-primary{background:#007f77;color:#fff}.source-primary:hover{background:#006a64}
+.source-secondary{border:1px solid #b8d8d4;background:#fff;color:#006c64}.source-secondary:hover{border-color:#007f77}
+.source-preview{margin-top:15px;border-top:1px solid #d3e8e5;padding-top:12px}
+.source-preview summary{cursor:pointer;color:#006d66;font-weight:700;line-height:1.5}
+.source-preview p{margin:9px 0}
+.source-preview iframe{display:block;border:1px solid #c9d9db;border-radius:8px;background:#fff;width:100%;height:520px}
 .detail-intro{margin-top:25px;padding:23px 24px;border-radius:13px;background:linear-gradient(105deg,#eaf8f6,#f2fafb);border:1px solid #dbf0ed}
 .eyebrow{font-size:.76rem;letter-spacing:.08em;font-weight:750;color:#087f78}
 .detail-intro h3,.section-heading h3{font-size:1.22rem;margin:7px 0 8px}
@@ -341,6 +357,12 @@ dialog::backdrop{background:#0b263c69;backdrop-filter:blur(3px)}
  .orgs button{grid-template-columns:74px 1fr 31px;padding:14px 0;font-size:.92rem}
  .note{padding:14px}.note strong{font-size:.93rem}
  .date{font-size:.84rem;gap:4px}
+ .source-access{padding:15px;gap:10px}
+ .source-icon{width:35px;height:35px}
+ .source-icon svg{width:18px;height:18px}
+ .source-links{display:grid;grid-template-columns:1fr}
+ .source-links a{width:100%}
+ .source-preview iframe{height:410px}
  .detail-intro{padding:18px}.quick-facts{grid-template-columns:1fr}
  .guide-visual{padding:18px 16px 14px}
  .visual-cards{grid-template-columns:1fr;gap:8px}

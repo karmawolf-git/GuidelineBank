@@ -107,6 +107,20 @@ function show(html){
  modal.scrollTop=0;
 }
 const outbound=(url,label,cl='')=>`<a class="${cl}" href="${url}" target="_blank" rel="noopener noreferrer">${label}${icon('external')}</a>`;
+function sourceAccess(g) {
+ const primaryLabel=g.id==='ada27'?'2027년판 목차 열기':g.id==='neupsig25'?'PubMed 초록 열기':g.id==='ksola26'||g.id==='kda25'||g.id==='ksh26'?'학회 자료실 열기':g.format==='PDF'?'원문 PDF 열기':'원문 열기';
+ const moreLabel=g.id==='ksola26'||g.id==='kda25'?'학회 PDF 다운로드':g.more?.[0];
+ const note=g.id==='ada27'?'학회 목차에서 관련 장을 선택해 원문을 확인하세요.':
+  g.id==='neupsig25'?'연결된 PubMed 페이지에는 초록과 원문 연결 정보가 제공됩니다.':
+  g.id==='ksola26'||g.id==='kda25'?'학회에서 PDF를 다운로드 방식으로 제공합니다.':
+  g.id==='ksh26'?'학회 자료실에서 원문 파일을 선택할 수 있습니다.':
+  '원문은 발행기관 사이트에서 열립니다. 일부 자료에는 로그인 또는 접근 권한이 필요할 수 있습니다.';
+ return `<section class="source-access" aria-labelledby="sourceHeading"><div class="source-icon">${icon('external')}</div><div class="source-main">
+  <div class="source-caption">${societies[g.org]} · ${year(g)}</div><h3 id="sourceHeading">원문 및 출처 바로 보기</h3>
+  <p>${note}</p><div class="source-links">${outbound(g.url,primaryLabel,'source-primary')}${g.more?outbound(g.more[1],moreLabel,'source-secondary'):''}</div>
+  ${g.id==='va26'||g.id==='ksola26'||g.id==='kda25'?`<details class="source-preview"><summary>${g.id==='va26'?'원문 PDF를':'학회 자료실을'} 이 화면에서 미리보기</summary><p>${g.id==='va26'?'지침의 관련 권고가 있는 PDF 44쪽을 엽니다.':'학회 자료실에서 원문 PDF를 내려받을 수 있습니다.'} 표시되지 않으면 위의 바로가기를 이용하세요.</p><iframe loading="lazy" title="${g.title} ${g.id==='va26'?'원문 PDF':'학회 자료실'}" src="${g.url}" referrerpolicy="no-referrer"></iframe></details>`:''}
+  </div></section>`;
+}
 function visual(g) {
  const v=guidelineVisuals[g.id];
  if (!v) return '';
@@ -134,6 +148,7 @@ function openGuide(g) {
  <h2 id="modalTitle">${year(g)} ${g.title}</h2><p>${societies[g.org]}</p></div></div>
  <div class="source-title">${g.name}</div>
  <p class="date">${icon('calendar')} 발행·개정 ${date(g)}<span>·</span>${g.topics.join(' / ')}</p>
+ ${sourceAccess(g)}
  <section class="detail-intro"><div class="eyebrow">GUIDELINE OVERVIEW</div><h3>이 지침은 무엇을 다루나요?</h3><p>${expanded.overview}</p></section>
  <div class="quick-facts"><div><span>적용 대상</span><strong>${expanded.audience}</strong></div><div><span>발행기관</span><strong>${societies[g.org]}</strong></div><div><span>관련 질환</span><strong>${g.topics.join(' · ')}</strong></div></div>
  ${visual(g)}
