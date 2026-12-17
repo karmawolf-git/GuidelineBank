@@ -17,7 +17,7 @@ i{display:inline-flex;font-style:normal;flex:none}
 .skip{position:fixed;top:-100%;left:5%;padding:14px;background:white;z-index:4}
 .skip:focus{top:0}
 header{background:white;border-bottom:1px solid #0f5f6412}
-.internal-use-banner{padding:9px 20px;border-bottom:1px solid #eab4b7;background:#fff1f1;color:#a70d22;text-align:center;font-size:1rem;font-weight:800;letter-spacing:.035em;line-height:1.35}
+.brand-group{display:flex;align-items:center;gap:12px;min-width:0}.internal-use-banner{padding:5px 8px;border:1px solid #eab4b7;border-radius:5px;background:#fff1f1;color:#a70d22;white-space:nowrap;font-size:.72rem;font-weight:800;letter-spacing:.015em;line-height:1.2}
 .topbar,.brand,nav,#savedLink,.checked{display:flex;align-items:center}
 .topbar{height:78px;gap:clamp(38px,6vw,92px)}
 .brand{letter-spacing:-1.05px;font-size:1.62rem;font-weight:805;gap:9px;color:#122e42}
@@ -396,6 +396,7 @@ dialog::backdrop{background:#0b263c69;backdrop-filter:blur(3px)}
  footer .wrap{align-items:flex-start;flex-direction:column;gap:15px}
 }
 @media(max-width:720px){
+ .brand-group{gap:6px}.internal-use-banner{font-size:.57rem;padding:4px 5px}
  .wrap{width:calc(100% - 36px)}
  .topbar{height:auto;display:grid;grid-template-columns:auto 1fr;grid-template-rows:60px 44px;gap:0}
  nav{grid-row:2;grid-column:1/-1;justify-content:space-around;gap:15px}
