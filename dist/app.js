@@ -21,6 +21,7 @@ const icons = {
 };
 function icon(name) {return '<svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none">'+icons[name]+'</svg>'}
 document.querySelectorAll('[data-icon]').forEach(i=>i.innerHTML=icon(i.dataset.icon));
+$('waves').innerHTML=Array.from({length:22},(_,i)=>`<path d="M-20 ${260+i*6}C240 ${370+i*3} 395 ${180+i*7} 725 ${245+i*4}S1110 ${-45+i*14} 1460 ${95+i*7}"/>`).join('');
 const diseaseGroups = {
  n: ['고혈압', 'Hypertension', ['고혈압']],
  l: ['고지혈증', '이상지질혈증', ['이상지질혈증']],
