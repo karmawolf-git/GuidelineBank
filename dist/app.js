@@ -102,7 +102,7 @@ function announce(msg){
 }
 const modal=$('modal');
 function show(html){
- $('panel').innerHTML=html;
+ $('panel').innerHTML='<p class="internal-use-modal" lang="en">Internal Use Only</p>'+html;
  if(!modal.open)modal.showModal();
  modal.scrollTop=0;
 }

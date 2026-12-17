@@ -17,6 +17,7 @@ i{display:inline-flex;font-style:normal;flex:none}
 .skip{position:fixed;top:-100%;left:5%;padding:14px;background:white;z-index:4}
 .skip:focus{top:0}
 header{background:white;border-bottom:1px solid #0f5f6412}
+.internal-use-banner{padding:9px 20px;border-bottom:1px solid #eab4b7;background:#fff1f1;color:#a70d22;text-align:center;font-size:1rem;font-weight:800;letter-spacing:.035em;line-height:1.35}
 .topbar,.brand,nav,#savedLink,.checked{display:flex;align-items:center}
 .topbar{height:78px;gap:clamp(38px,6vw,92px)}
 .brand{letter-spacing:-1.05px;font-size:1.62rem;font-weight:805;gap:9px;color:#122e42}
@@ -152,6 +153,7 @@ dialog{width:min(830px,calc(100vw - 36px));max-height:90dvh;overscroll-behavior:
 dialog::backdrop{background:#0b263c69;backdrop-filter:blur(3px)}
 .close{position:absolute;right:15px;top:15px;background:#f3f6f7;color:var(--text)}
 #panel{padding:34px 36px}
+.internal-use-modal{display:table;margin:0 42px 20px 0;padding:6px 10px;border:1px solid #edbdc1;border-radius:6px;background:#fff1f1;color:#a70d22;font-size:.9rem;font-weight:800;letter-spacing:.025em;line-height:1.35}
 #modalTitle{padding-right:25px}
 .modal-top{display:flex;align-items:center;gap:22px}
 .modal-top .cover{width:78px}
