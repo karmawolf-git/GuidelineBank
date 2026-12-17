@@ -48,7 +48,15 @@ const normalize=s=>s.toLowerCase().normalize('NFKC').replace(/[^a-z0-9가-힣α�
 const year=g=>g.edition||g.date.slice(0,4);
 const date=g=>g.date.replaceAll('-','.');
 const tags=g=>g.topics.map((topic,i)=>`<span class="tag ${['n','l','p','c','v'][i%5]}">${topic}</span>`).join('')+(g.historical?'<span class="historical-badge">2010년 과거 지침</span>':'')+(Object.values(g.refs).some(r=>r[0].includes('비권고'))?'<span class="level warning">비권고 포함</span>':'');
-const terms=g=>normalize([g.name,g.title,g.org,societies[g.org],g.region,g.date,year(g),...g.topics,g.kind||'진료지침',g.summary,...Object.keys(g.refs).flatMap(k=>[...products[k],...g.refs[k]])].join(' '));
+// Index the text shown in each guideline's detail, including nested tables and graphics.
+// URLs are not visible content and should not create accidental search matches.
+function searchableText(value) {
+ if(typeof value==='string') return /^https?:\/\//i.test(value)?'':value;
+ if(Array.isArray(value)) return value.map(searchableText).join(' ');
+ if(value && typeof value==='object') return Object.values(value).map(searchableText).join(' ');
+ return '';
+}
+const terms=g=>normalize([g.name,g.title,g.org,societies[g.org],g.region,g.date,year(g),...g.topics,g.kind||'진료지침',g.summary,...Object.keys(g.refs).flatMap(k=>[...products[k],...g.refs[k]]),searchableText(guidelineDetails[g.id]),searchableText(guidelineVisuals[g.id]),searchableText(clinicalInfographics[g.id]),searchableText(referenceLinks[g.id]),...(['kks10','acr26','va26'].includes(g.id)?['아세트아미노펜 NSAID']:[])].join(' '));
 const index=new Map(guidelines.map(g=>[g.id,terms(g)]));
 function matching() {
  const q=$('query').value.trim().split(/\s+/).map(normalize).filter(Boolean);
