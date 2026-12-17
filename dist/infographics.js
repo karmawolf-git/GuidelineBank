@@ -1,5 +1,11 @@
 // Curated visual summaries. Keep eligibility, alternatives, units and source context together.
 const clinicalInfographics = {
+ ada27:{title:'ADA 2027 · 이코사펜트에틸 추가 고려 조건',intro:'당뇨병 지침의 권고 10.30에서 아래 조건을 함께 확인합니다.',items:[
+  ['위험','ASCVD 또는 다른 위험인자','심혈관 위험'],['기존 치료','스타틴 치료 중','지질 관리'],['LDL-C','100 미만','mg/dL'],['중성지방','150–499','mg/dL']
+ ],note:'조건을 충족하면 심혈관 위험 감소를 위해 추가를 고려할 수 있습니다(B). 당뇨병 신경병증 약물 권고는 별도로 확인하세요.',ref:'제10장 · 권고 10.30',sourceUrl:'https://diabetesjournals.org/care/article/50/Supplement_1/S247/173040/10-Cardiovascular-Disease-and-Risk-Management'},
+ ias26:{title:'IAS 2026 · 이코사펜트에틸 고려 조건',intro:'국제동맥경화학회 전문가 합의문에서 제시한 조건입니다.',items:[
+  ['위험','심혈관 고위험','위험도 평가'],['기존 치료','최적화된 스타틴','스타틴 치료 중'],['중성지방','135–499','mg/dL'],['목적','심혈관 위험 감소','이코사펜트에틸 고려']
+ ],note:'전문가 합의문이며 공식 권고 등급은 없습니다. 원인 평가와 국내 허가사항을 함께 확인하세요.',ref:'Box 2 · 약물치료'},
  acc26:{title:'이코사펜트에틸 추가 고려 조건',intro:'아래 조건을 함께 확인하는 권고입니다.',items:[
   ['연령','50세 이상','성인'],['위험군','ASCVD 또는 당뇨병','임상적 ASCVD가 있거나 당뇨병과 추가 ASCVD 위험인자 1개 이상'],['기존 치료','최대 내약 스타틴','치료 중 LDL-C 100 mg/dL 미만'],['중성지방','150–499','mg/dL · 지속적으로 상승']
  ],note:'조건을 충족할 때 추가를 고려할 수 있습니다. 권고 2b, 근거 B-R.',ref:'고중성지방혈증 관리 · 권고 4'},

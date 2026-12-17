@@ -1,6 +1,20 @@
 // Direct links are publisher-hosted. The Korean KSoLA full text is an attachment;
 // its English summary has an independently verified statin comparison on page 12.
 const referenceLinks = {
+ ada27:{
+  l:{url:'https://diabetesjournals.org/care/article/50/Supplement_1/S247/173040/10-Cardiovascular-Disease-and-Risk-Management',label:'제10장 원문 · 표 10.2',note:'10장에서 표 10.2의 스타틴 강도 분류를 확인하세요. 발행기관의 접속 제한이 있을 수 있습니다.',extraUrl:'https://pubmed.ncbi.nlm.nih.gov/43183014/',extraLabel:'제10장 PubMed 서지 정보'},
+  p:{url:'https://diabetesjournals.org/care/article/50/Supplement_1/S296/173024/12-Retinopathy-Neuropathy-and-Foot-Care-Standards',label:'제12장 원문 · 권고 12.21',note:'신경병증 항목의 권고 12.21을 확인하세요. 발행기관의 접속 제한이 있을 수 있습니다.',extraUrl:'https://pubmed.ncbi.nlm.nih.gov/43182999/',extraLabel:'제12장 PubMed 서지 정보'},
+  v:{url:'https://diabetesjournals.org/care/article/50/Supplement_1/S247/173040/10-Cardiovascular-Disease-and-Risk-Management',label:'제10장 원문 · 권고 10.30',note:'10장의 고중성지방혈증 권고 10.30에서 심혈관 위험, 스타틴·LDL-C·중성지방 조건을 함께 확인하세요.',extraUrl:'https://pubmed.ncbi.nlm.nih.gov/43183014/',extraLabel:'제10장 PubMed 서지 정보'}
+ },
+ ksslip25:{l:{url:'https://stroke.or.kr/guidelines/view.php?sid=143',label:'학회 원문 · 개정된 국내 권고 보기',note:'원문에서 외국 권고와 기존 국내 권고가 아니라 ‘개정된 국내 권고사항’ 2~4를 확인하세요.'}},
+ kssbp25:{n:{url:'https://pc.thejcn.com/DOIx.php?id=10.3988/jcn.2025.0177',label:'원문 · 개정된 일차 예방 권고',note:'THE UPDATED GUIDELINES의 일차 예방 권고를 확인하세요. 급성기 권고와 적용 대상이 다릅니다.'}},
+ ias26:{v:{url:'https://www.nature.com/articles/s41569-026-01358-9',label:'합의문 원문 · Box 2',note:'Box 2의 약물치료와 원인 평가를 확인하세요. 전문가 합의문이며 공식 권고 등급은 없습니다.',extraUrl:'https://pubmed.ncbi.nlm.nih.gov/43020860/',extraLabel:'PubMed 서지 정보'}},
+ aan22:{p:{url:'https://pubmed.ncbi.nlm.nih.gov/34965987/',label:'PubMed 초록 · 권고 요약',note:'통증성 당뇨병 다발신경병증에 대한 권고 요약입니다.',extraUrl:'https://www.aan.com/PressRoom/Home/PressRelease/4944',extraLabel:'학회 발표 보기'}},
+ kdigo24:{
+  n:{url:'https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf#page=91',label:'원문 PDF 91쪽 · 그림 18',note:'알부민뇨 여부에 따른 혈압 약제군 설명을 확인하세요.'},
+  l:{url:'https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf#page=47',label:'원문 PDF 47쪽 · 권고 3.15.1',note:'연령, eGFR, 투석·이식 여부에 따른 지질관리 권고를 확인하세요.',extraUrl:'https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf#page=120',extraLabel:'스타틴 연구 해설 · PDF 120쪽'}
+ },
+ acs25:{l:{url:'https://www.jacc.org/doi/pdf/10.1016/j.jacc.2024.11.009?download=true#page=33',label:'원문 PDF 33쪽 · 표 12',note:'표 12의 스타틴 강도 분류입니다. 발행기관의 접속 제한이 있을 수 있습니다.',extraUrl:'https://pubmed.ncbi.nlm.nih.gov/40013746/',extraLabel:'PubMed 서지 정보'}},
  kks10:{c:{url:'https://www.koa.or.kr/upload/journal/2/2_2010002201_015364.pdf#page=4',label:'세레콕시브 설명 · PDF 4쪽',preview:true,note:'2010년 지침 본문 72쪽의 약물 안전성 설명과 권고 23~25입니다. PDF 쪽수와 본문 인쇄 쪽수가 다릅니다.',extraUrl:'https://www.koa.or.kr/upload/journal/2/2_2010002201_015364.pdf#page=3',extraLabel:'치료 알고리즘과 표 · PDF 3쪽'}},
  ksola26:{
   l:{url:'https://icola.org/eng/pub/images/Korean%20Guidelines%20for%20the%20Management%20of%20Dyslipi8demia_2026.pdf#page=12',

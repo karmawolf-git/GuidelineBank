@@ -9,10 +9,46 @@ const products = {
 const societies = {
   ACR:'미국류마티스학회', ADA:'미국당뇨병학회', KSoLA:'한국지질·동맥경화학회', JSGE:'일본소화기학회', 'VA/DoD':'미국 보훈부·국방부', KSH:'대한고혈압학회', KPS:'대한통증학회', KKS:'대한슬관절학회',
   'ACC/AHA':'미국심장학회·미국심장협회', NICE:'영국 국립보건임상연구원', 'ESC/EAS':'유럽심장학회·유럽동맥경화학회',
-  'AHA/ACC':'미국심장협회·미국심장학회', KDA:'대한당뇨병학회', NeuPSIG:'국제통증학회 신경병증성 통증 연구그룹', ESC:'유럽심장학회', KHUGSG:'대한상부위장관·헬리코박터학회'
+  'AHA/ACC':'미국심장협회·미국심장학회', KDA:'대한당뇨병학회', NeuPSIG:'국제통증학회 신경병증성 통증 연구그룹', ESC:'유럽심장학회', KHUGSG:'대한상부위장관·헬리코박터학회', KSS:'대한뇌졸중학회', IAS:'국제동맥경화학회', AAN:'미국신경과학회', KDIGO:'국제신장질환기구'
 };
 // For each product, identify the kind of evidence, the locator and the scope of the reference.
 const guidelines = [
+{
+ id:'ksslip25',title:'뇌졸중 예방과 이상지질혈증 관리',name:'대한뇌졸중학회 뇌졸중 진료지침 · 이상지질혈증',org:'KSS',date:'2025-12-01',region:'국내',topics:['뇌졸중','이상지질혈증'],color:'teal',
+ url:'https://stroke.or.kr/guidelines/view.php?sid=143',
+ summary:'허혈뇌졸중 환자의 원인과 죽상경화증 유무에 따른 스타틴 기반 지질관리를 다룬 국내 개정 권고입니다.',
+ refs:{l:['계열 권고','개정된 국내 권고사항 · 2~4','일부 허혈뇌졸중 환자에게 고강도 스타틴을 권고하고, 죽상경화증 동반 시 LDL-C 관리 및 추가 약제를 고려합니다. 아토르바스타틴은 외국 권고 설명의 예시입니다.']}
+},
+{
+ id:'kssbp25',title:'뇌졸중 환자의 혈압 관리',name:'Update of the Korean Clinical Practice Guidelines for Stroke: Blood Pressure Management',org:'KSS',date:'2025-08-18',region:'국내',topics:['뇌졸중','고혈압'],color:'coral',
+ url:'https://pc.thejcn.com/DOIx.php?id=10.3988/jcn.2025.0177',
+ summary:'급성 뇌졸중과 뇌졸중 일차·이차 예방에서의 혈압 관리를 다룬 국내 진료지침 개정 논문입니다.',
+ refs:{n:['계열 권고','개정 지침 · 일차 예방','뇌졸중 일차 예방에서 특정 적응증이 없는 고혈압 성인은 칼슘통로차단제 등을 베타차단제보다 우선하는 선택지로 제시합니다. 암로디핀 개별 성분 권고는 아닙니다.']}
+},
+{
+ id:'ias26',title:'고중성지방혈증과 심혈관 위험 관리 합의문',name:'Cardiovascular risk, evaluation and management in patients with hypertriglyceridaemia: a Consensus Statement from the International Atherosclerosis Society',org:'IAS',date:'2026-11-12',region:'국제',topics:['고중성지방혈증','이상지질혈증'],color:'teal',kind:'전문가 합의문',
+ url:'https://www.nature.com/articles/s41569-026-01358-9',more:['PubMed 서지 정보','https://pubmed.ncbi.nlm.nih.gov/43020860/'],
+ summary:'중성지방 상승의 이차 원인, 심혈관 위험과 중증 고중성지방혈증 관리를 다룬 국제 전문가 합의문입니다.',
+ refs:{v:['성분 권고','Box 2 · 약물치료','심혈관 고위험군에서 최적화된 스타틴 치료 중 중성지방이 135~499 mg/dL인 경우 이코사펜트에틸을 고려할 수 있습니다. 이 문서는 근거와 전문가 합의를 종합했으며 공식 권고 등급을 매기지 않았습니다.']}
+},
+{
+ id:'aan22',title:'통증성 당뇨병 다발신경병증 치료 지침',name:'Oral and Topical Treatment of Painful Diabetic Polyneuropathy: Practice Guideline Update Summary',org:'AAN',date:'2022-01-04',region:'미국',topics:['당뇨병','신경병증성 통증'],color:'violet',format:'초록',
+ url:'https://pubmed.ncbi.nlm.nih.gov/34965987/',more:['학회 발표 보기','https://www.aan.com/PressRoom/Home/PressRelease/4944'],
+ summary:'통증성 당뇨병 다발신경병증의 경구·국소 치료, 치료 반응과 부작용에 따른 변경을 다룹니다.',
+ refs:{p:['계열 권고','권고 요약 · 약물치료','프레가발린이 포함된 가바펜티노이드 등 여러 약물 계열을 제시하고, 효과가 부족하거나 부작용이 있으면 다른 효과적인 계열을 시도하도록 권고합니다.']}
+},
+{
+ id:'kdigo24',title:'만성콩팥병 평가와 관리',name:'KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease',org:'KDIGO',date:'2024-03',region:'국제',topics:['만성콩팥병','고혈압','이상지질혈증'],color:'navy',format:'PDF',
+ url:'https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf',
+ summary:'만성콩팥병의 평가와 치료를 다루며 알부민뇨에 따른 혈압 관리 및 신장 기능과 연령에 따른 스타틴 권고를 포함합니다.',
+ refs:{n:['계열 설명','그림 18 · PDF 91쪽','혈압 조절에서 알부민뇨가 있으면 ACE 억제제 또는 ARB를 우선하고, 그렇지 않은 경우 디히드로피리딘계 칼슘통로차단제 또는 이뇨제도 고려할 수 있다고 설명합니다.'],l:['계열 권고','권고 3.15.1.1~3 · PDF 47쪽','만성콩팥병 성인의 연령과 신장 기능 등에 따라 스타틴 기반 치료를 권고하거나 제안합니다. 아토르바스타틴은 지침의 연구 해설에 나오는 스타틴 중 하나입니다.']}
+},
+{
+ id:'acs25',title:'급성관상동맥증후군 관리 지침',name:'2025 ACC/AHA/ACEP/NAEMSP/SCAI Guideline for the Management of Patients With Acute Coronary Syndromes',org:'ACC/AHA',date:'2025-02-27',region:'미국',topics:['급성관상동맥증후군','관상동맥질환','이상지질혈증'],color:'blue',
+ url:'https://www.jacc.org/doi/10.1016/j.jacc.2024.11.009',more:['원문 표 12 · PDF 33쪽','https://www.jacc.org/doi/pdf/10.1016/j.jacc.2024.11.009?download=true#page=33'],
+ summary:'급성관상동맥증후군 치료와 퇴원 후 이차 예방을 다루며 고강도 스타틴 및 추가 지질저하 치료를 설명합니다.',
+ refs:{l:['성분 비교','표 12 · 스타틴 강도 분류','고강도 스타틴 치료를 권고하며, 표 12에 아토르바스타틴을 강도별 스타틴의 예로 제시합니다. 환자의 내약성과 원문 조건을 확인하세요.']}
+},
 {
  id:'kks10',title:'슬관절 골관절염 치료 지침',name:'Guidelines for the Treatment of Osteoarthritis of the Knee',org:'KKS',date:'2010-03',region:'국내',topics:['골관절염'],color:'coral',format:'PDF',historical:true,
  url:'https://www.koa.or.kr/upload/journal/2/2_2010002201_015364.pdf',
@@ -26,12 +62,13 @@ const guidelines = [
  refs:{c:['계열 권고','2026년 지침 요약 · 약물치료','임상적으로 적절한 경우 국소 또는 경구 비스테로이드성 소염진통제 사용을 다룹니다. 동반질환과 잠재적 위해를 고려해 개별화해야 합니다.']}
 },
 {
- id:'ada27', title:'당뇨병 진료표준', name:'Standards of Care in Diabetes—2027', org:'ADA', date:'2026-12-14', edition:'2027', region:'미국', topics:['당뇨병','이상지질혈증','신경병증성 통증'], color:'navy',
+ id:'ada27', title:'당뇨병 진료표준', name:'Standards of Care in Diabetes—2027', org:'ADA', date:'2026-12-14', edition:'2027', region:'미국', topics:['당뇨병','이상지질혈증','고중성지방혈증','신경병증성 통증'], color:'navy',
  url:'https://professional.diabetes.org/standards-of-care', more:['개정 내용 보기','https://diabetes.org/newsroom/press-releases/american-diabetes-association-releases-standards-care-diabetes-2027'],
- summary:'2027년판에서 심혈관 위험 평가와 지질 관리, 통증성 당뇨병성 말초신경병증 치료에 관한 내용이 바뀌었습니다. 학회가 공개한 목차와 개정 발표에 따라 관련 장을 안내합니다.',
+ summary:'2027년판 제10장과 제12장의 원문에 따라 지질 관리, 고중성지방혈증과 통증성 당뇨병 신경병증의 권고를 안내합니다.',
  refs:{
- l:['관련 주제','제10장 · 심혈관질환과 위험 관리','개인별 지질 저하 치료와 심혈관 위험 평가를 다룹니다. 아토르바스타틴에 관한 세부 권고는 해당 장에서 확인하세요.'],
- p:['관련 주제','제12장 · 망막병증, 신경병증과 발 관리','통증성 당뇨병성 말초신경병증의 치료를 다룹니다. 프레가발린에 관한 세부 권고는 해당 장에서 확인하세요.']}
+ l:['성분 비교','제10장 · 표 10.2','스타틴 강도별 표에 아토르바스타틴을 포함합니다. 스타틴의 치료 강도는 환자의 심혈관 위험과 내약성에 따라 선택합니다.'],
+ p:['성분 권고','제12장 · 권고 12.21','당뇨병성 신경병증 통증의 1차 약물치료로 프레가발린을 포함한 가바펜티노이드, 둘록세틴 및 삼환계 항우울제를 권고합니다(A).'],
+ v:['성분 권고','제10장 · 권고 10.30','ASCVD 또는 다른 심혈관 위험인자가 있고 스타틴 치료 중 LDL-C가 100 mg/dL 미만이며 중성지방이 150~499 mg/dL인 경우, 심혈관 위험 감소를 위해 이코사펜트에틸 추가를 고려할 수 있습니다(B).']}
 },
 {
  id:'ksola26',title:'이상지질혈증 진료지침',name:'이상지질혈증 진료지침 2026 전체본',org:'KSoLA',date:'2026-09-10',region:'국내',topics:['이상지질혈증','고중성지방혈증'],color:'teal',

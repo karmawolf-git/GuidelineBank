@@ -156,7 +156,7 @@ function clinicalInfographic(g) {
  if(!v) return '';
  return `<figure class="clinical-infographic"><div class="info-graphic-head"><div><span class="info-graphic-kicker">한눈에 보는 핵심 조건</span><h3>${v.title}</h3><p>${v.intro}</p></div><span class="info-graphic-mark" aria-hidden="true">${icon('grid')}</span></div>
  <div class="info-graphic-grid">${v.items.map(([label,value,description])=>`<div class="info-graphic-item"><span>${label}</span><strong>${value}</strong><p>${description}</p></div>`).join('')}</div>
- <div class="info-graphic-note"><b>함께 확인</b><p>${v.note}</p></div><figcaption>지침 내용을 이해하기 쉽게 재구성한 요약입니다. ${outbound(g.url,`원문 확인 · ${v.ref}`)}</figcaption></figure>`;
+ <div class="info-graphic-note"><b>함께 확인</b><p>${v.note}</p></div><figcaption>내용을 이해하기 쉽게 재구성한 요약입니다. ${outbound(v.sourceUrl||g.url,`원문 확인 · ${v.ref}`)}</figcaption></figure>`;
 }
 function osteoarthritisComparison(g) {
  if(!['kks10','acr26','va26'].includes(g.id)) return '';
@@ -204,7 +204,7 @@ function help(){
  show(`<h2 id="modalTitle">이용 안내</h2>
  <div class="body-text"><h3>어떤 자료를 찾을 수 있나요?</h3><p>고혈압, 지질 이상과 통증 관련 질환을 다루는 국내외 학회와 공공기관의 진료지침, 권고안, 의료기술평가를 선별했습니다. 질환명, 성분명, 학회 약어를 검색할 수 있습니다.</p>
  <h3>관련 내용은 어떻게 구분하나요?</h3><p>‘성분 권고’는 해당 성분에 대한 권고, ‘계열 권고’는 같은 약물군에 대한 권고입니다. ‘성분 비교’와 ‘배경 설명’은 표나 해설에 등장하는 경우입니다. ‘관련 주제’는 해당 질환이나 치료 영역을 다루는 장으로 안내합니다. 비권고와 주의 사항도 함께 수록합니다.</p>
- <h3>판본과 출처</h3><p>2026년 12월 15일에 확인한 자료입니다. 표지의 연도는 판본 기준이고, 최신순은 발행·개정 또는 학회 공개일 기준입니다. 새 판본은 수동으로 반영합니다. 표지는 구분을 위해 만든 이미지입니다. 원문 링크는 발행기관의 자료실, 학술지 또는 서지 정보로 연결되며 일부는 로그인이 필요할 수 있습니다.</p>
+ <h3>판본과 출처</h3><p>기존 자료는 2026년 12월 15일, 신규·수정 자료는 2026년 12월 17일 기준으로 확인했습니다. 표지의 연도는 판본 기준이고, 최신순은 발행·개정 또는 학회 공개일 기준입니다. 새 판본은 수동으로 반영합니다. 표지는 구분을 위해 만든 이미지입니다. 원문 링크는 발행기관의 자료실, 학술지 또는 서지 정보로 연결되며 일부는 로그인이 필요할 수 있습니다.</p>
  <h3>내 보관함</h3><p>책갈피를 누르면 이 브라우저에 저장됩니다. 다른 기기와 동기화되지 않으며 사이트 데이터를 삭제하면 보관함도 비워집니다.</p>
  <h3>의료전문가를 위한 참고 자료</h3><p>요약은 원문의 일부이며 국가별 허가사항과 급여 기준이 다를 수 있습니다. 개별 환자의 치료 결정에는 원문과 최신 국내 허가사항을 확인하세요.</p></div>`);
 }
