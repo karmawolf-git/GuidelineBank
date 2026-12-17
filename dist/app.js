@@ -47,7 +47,8 @@ const limit=9;
 const normalize=s=>s.toLowerCase().normalize('NFKC').replace(/[^a-z0-9가-힣αδ]/g,'');
 const year=g=>g.edition||g.date.slice(0,4);
 const date=g=>g.date.replaceAll('-','.');
-const tags=g=>g.topics.map((topic,i)=>`<span class="tag ${['n','l','p','c','v'][i%5]}">${topic}</span>`).join('')+(g.historical?'<span class="historical-badge">2010년 과거 지침</span>':'')+(Object.values(g.refs).some(r=>r[0].includes('비권고'))?'<span class="level warning">비권고 포함</span>':'');
+const regionBadge=g=>`<span class="region-badge ${g.region==='국내'?'domestic':'international'}">${g.region==='국내'?'국내':`국외 · ${g.region}`}</span>`;
+const tags=g=>regionBadge(g)+g.topics.map((topic,i)=>`<span class="tag ${['n','l','p','c','v'][i%5]}">${topic}</span>`).join('')+(g.historical?'<span class="historical-badge">2010년 과거 지침</span>':'')+(Object.values(g.refs).some(r=>r[0].includes('비권고'))?'<span class="level warning">비권고 포함</span>':'');
 // Index the text shown in each guideline's detail, including nested tables and graphics.
 // URLs are not visible content and should not create accidental search matches.
 function searchableText(value) {
@@ -181,7 +182,7 @@ function openGuide(g) {
  detail=g;
  const expanded=guidelineDetails[g.id];
  const related=guidelines.filter(other=>other.id!==g.id&&other.topics.some(t=>g.topics.includes(t))).slice(0,3);
- show(`<div class="modal-top">${cover(g)}<div><div class="overline">${g.org} · ${g.region} · ${g.kind||'진료지침'}</div>
+ show(`<div class="modal-top">${cover(g)}<div><div class="overline">${regionBadge(g)} ${g.org} · ${g.kind||'진료지침'}</div>
  <h2 id="modalTitle">${year(g)} ${g.title}</h2><p>${societies[g.org]}</p></div></div>
  <div class="source-title">${g.name}</div>
  <p class="date">${icon('calendar')} 발행·개정 ${date(g)}<span>·</span>${g.topics.join(' / ')}</p>
