@@ -491,3 +491,45 @@ dialog::backdrop{background:#0b263c69;backdrop-filter:blur(3px)}
  #products small{font-size:.725rem}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Purple brand palette; clinical category and region badges retain their own colours. */
+:root{--teal:#62409a;--line:#e4deed;--light:#f7f4fb}
+header{border-bottom-color:#e8e0f0}
+.brand b,.foot-title span,em{color:#6944a7}
+.brand img{filter:hue-rotate(100deg) saturate(.85)}
+nav [aria-current=page]::after{background:#754db2}
+#count{background:#f0eafb}
+.hero{background:linear-gradient(108deg,#f8f5ff 1%,#eee8fa 49%,#dfd2f2 83%,#eee8fa)}
+.hero:before{background:radial-gradient(ellipse 28% 96% at 75% 50%,#c7b1edaa,transparent)}
+.banner p{color:#5d5274}
+.art:before{background:radial-gradient(ellipse,#7453a63d,transparent 68%)}
+.art img{filter:hue-rotate(100deg) saturate(.8) drop-shadow(1px 9px 11px #68499c2b)}
+#search{border-color:#dbcfeb;box-shadow:0 6px 20px #57378914,0 2px 5px #5737890b}
+#search:focus-within{outline-color:#805ab8}
+.submit,.primary{background:#6944a7}
+.submit:hover,.primary:hover{background:#503080}
+#products .all{--accent:#6944a7}
+#products .all[aria-pressed=true]{box-shadow:0 4px 9px #58348d28}
+.views [aria-pressed=true]{background:#f0eafb;color:#62409a}
+#applied button{background:#f1ecfa}
+.card:hover,.card:focus-within{border-color:#bda9d9;box-shadow:0 4px 15px #5c3c8614}
+.meta b,.oa-compare-heading>span,.oa-compare-meta,.related span{color:#62409a}
+#pages button[aria-current=page]{background:#6944a7}
+.save[aria-pressed=true],.save:hover,.close:hover,[data-copy]:hover{background:#f3eefb}
+footer{background:#f8f6fb;border-top-color:#eee7f5}
+.source-icon,.visual-symbol{background:#eee7f9;color:#62409a}
+.source-caption,.eyebrow,.visual-kicker{color:#62409a}
+.source-primary,.reference-link{background:#6944a7}
+.source-primary:hover{background:#503080}
+.source-secondary,.secondary-reference{color:#5a398d;border-color:#d1c1e6}
+.source-preview summary,.reference-preview summary{color:#5a398d}
+.guide-visual{border-color:#d9cceb;background:linear-gradient(140deg,#fcfaff 0%,#f1ebfa 100%);box-shadow:0 8px 24px #56377d10}
+.visual-card>span{background:#eee7f9;color:#62409a}
+.guide-visual figcaption a,.clinical-infographic figcaption a,.oa-compare-links a{color:#604092}
+.clinical-infographic{border-color:#d9cceb;background:#f8f5fc;box-shadow:0 8px 24px #56377d10}
+.info-graphic-head{background:#503573}
+.info-graphic-head p{color:#eee6f8}.info-graphic-kicker{color:#d9c7f1}
+.info-graphic-item>span{color:#62409a}
+.info-graphic-note{background:#ede5f8;color:#4e3c67}.info-graphic-note b{color:#5a398d}
+.oa-compare-card.is-current{border-color:#ab91d0;box-shadow:inset 0 3px #7651a9}
+.oa-compare-card dt,.detail-table tbody th{color:#634398}
